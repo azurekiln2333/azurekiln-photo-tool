@@ -1,5 +1,6 @@
-# Developer identity (local only)
-.developer
+# Keep developer identity and Trellis version tracked across clones
+!.developer
+!.version
 
 # Current task pointer (each dev works on different task)
 .current-task
