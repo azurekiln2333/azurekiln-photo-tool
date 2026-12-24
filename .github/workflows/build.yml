@@ -76,17 +76,24 @@ jobs:
         if: steps.exiftool-cache.outputs.cache-hit != 'true'
         run: |
           $zip = Join-Path $env:RUNNER_TEMP "exiftool-$env:EXIFTOOL_VERSION`_64.zip"
-          $url = "https://sourceforge.net/projects/exiftool/files/exiftool-$env:EXIFTOOL_VERSION`_64.zip/download"
+          $file = "exiftool-$env:EXIFTOOL_VERSION`_64.zip"
+          # Any source is acceptable because the pinned SHA256 decides.
+          $urls = @(
+            "https://downloads.sourceforge.net/project/exiftool/$file",
+            "https://master.dl.sourceforge.net/project/exiftool/${file}?viasf=1",
+            "https://sourceforge.net/projects/exiftool/files/$file/download",
+            "https://web.archive.org/web/2026id_/https://downloads.sourceforge.net/project/exiftool/$file"
+          )
           $ok = $false
-          for ($i = 1; $i -le 5 -and -not $ok; $i++) {
-            curl.exe -fsSL --retry 3 -o $zip $url
-            if ($LASTEXITCODE -eq 0) {
+          for ($i = 1; $i -le 3 -and -not $ok; $i++) {
+            foreach ($url in $urls) {
+              curl.exe -fsSL --connect-timeout 15 --max-time 120 -o $zip $url
+              if ($LASTEXITCODE) { Write-Warning "round ${i}: $url failed ($LASTEXITCODE)"; continue }
               $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-              if ($hash -eq $env:EXIFTOOL_SHA256) { $ok = $true } else { Write-Warning "attempt ${i}: SHA256 mismatch ($hash)" }
-            } else {
-              Write-Warning "attempt ${i}: download failed ($LASTEXITCODE)"
+              if ($hash -eq $env:EXIFTOOL_SHA256) { Write-Host "Downloaded from $url"; $ok = $true; break }
+              Write-Warning "round ${i}: $url SHA256 mismatch ($hash, $((Get-Item $zip).Length) bytes)"
             }
-            if (-not $ok) { Start-Sleep -Seconds 10 }
+            if (-not $ok -and $i -lt 3) { Start-Sleep -Seconds 10 }
           }
           if (-not $ok) { throw "Failed to download ExifTool $env:EXIFTOOL_VERSION with expected SHA256" }
 
