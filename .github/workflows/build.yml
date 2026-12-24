@@ -11,8 +11,9 @@ permissions:
 
 env:
   EXIFTOOL_VERSION: "13.58"
-  # SHA256 of exiftool-13.58_64.zip (SourceForge version archive).
-  EXIFTOOL_SHA256: "fd3b407a01e6ffc6160f2d5fde5ff0c003f6c4c2ba85eee1ce8928ccb51fa3e6"
+  # SourceForge removed the 13.58 archive, so reuse the copy bundled in our v1.2.5 release.
+  EXIFTOOL_SOURCE: "v1.2.5/AzureKilnPhotoTool-1.2.5-20261123-windows-x64-portable.zip"
+  EXIFTOOL_SOURCE_SHA256: "384fea255b4d1ddb246fc167651152a39e89312120f4573b3ad5b473b758e1f4"
   PYTHONUTF8: "1"
 
 jobs:
@@ -70,40 +71,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/exiftool
-          key: exiftool-${{ env.EXIFTOOL_VERSION }}-${{ env.EXIFTOOL_SHA256 }}
+          key: exiftool-${{ env.EXIFTOOL_VERSION }}-${{ env.EXIFTOOL_SOURCE_SHA256 }}
 
       - name: Download ExifTool
         if: steps.exiftool-cache.outputs.cache-hit != 'true'
         run: |
-          $zip = Join-Path $env:RUNNER_TEMP "exiftool-$env:EXIFTOOL_VERSION`_64.zip"
-          $file = "exiftool-$env:EXIFTOOL_VERSION`_64.zip"
-          # Any source is acceptable because the pinned SHA256 decides.
-          $urls = @(
-            "https://downloads.sourceforge.net/project/exiftool/$file",
-            "https://master.dl.sourceforge.net/project/exiftool/${file}?viasf=1",
-            "https://sourceforge.net/projects/exiftool/files/$file/download",
-            "https://web.archive.org/web/2026id_/https://downloads.sourceforge.net/project/exiftool/$file"
-          )
-          $ok = $false
-          for ($i = 1; $i -le 3 -and -not $ok; $i++) {
-            foreach ($url in $urls) {
-              curl.exe -fsSL --connect-timeout 15 --max-time 120 -o $zip $url
-              if ($LASTEXITCODE) { Write-Warning "round ${i}: $url failed ($LASTEXITCODE)"; continue }
-              $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-              if ($hash -eq $env:EXIFTOOL_SHA256) { Write-Host "Downloaded from $url"; $ok = $true; break }
-              Write-Warning "round ${i}: $url SHA256 mismatch ($hash, $((Get-Item $zip).Length) bytes)"
-            }
-            if (-not $ok -and $i -lt 3) { Start-Sleep -Seconds 10 }
-          }
-          if (-not $ok) { throw "Failed to download ExifTool $env:EXIFTOOL_VERSION with expected SHA256" }
-
-          $extract = Join-Path $env:RUNNER_TEMP "exiftool-extract"
-          Expand-Archive -Path $zip -DestinationPath $extract -Force
-          $src = Join-Path $extract "exiftool-$env:EXIFTOOL_VERSION`_64"
-          $dest = Join-Path $env:RUNNER_TEMP "exiftool"
-          New-Item -ItemType Directory -Force -Path $dest | Out-Null
-          Copy-Item -LiteralPath (Join-Path $src "exiftool(-k).exe") -Destination (Join-Path $dest "exiftool.exe")
-          Copy-Item -LiteralPath (Join-Path $src "exiftool_files") -Destination $dest -Recurse
+          $zip = Join-Path $env:RUNNER_TEMP "exiftool-source.zip"
+          curl.exe -fsSL --retry 5 --retry-all-errors --connect-timeout 15 --max-time 180 -o $zip "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:EXIFTOOL_SOURCE"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/ci/extract_exiftool.py --zip $zip --sha256 $env:EXIFTOOL_SOURCE_SHA256 --output-dir (Join-Path $env:RUNNER_TEMP "exiftool")
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Configure ExifTool
         run: |

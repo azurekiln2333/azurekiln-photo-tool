@@ -70,9 +70,9 @@ CI 下（环境变量 `CI` 存在）spec 发现 `exiftool.exe` / `exiftool_files
 
 - **版本唯一来源**：`unified_gui.py` 的 `APP_VERSION`。`scripts/ci/get_version.py --tag vX.Y.Z` 校验，
   标签 ≠ `v` + `APP_VERSION` 时构建失败，不发布。发版 = 改 `APP_VERSION` → 提交 → `git tag vX.Y.Z` → push 标签。
-- **ExifTool**：CI 从 SourceForge 版本归档下载 `exiftool-13.58_64.zip`，校验 workflow 中固定的 SHA256，
-  `exiftool(-k).exe` 改名为 `exiftool.exe`，`exiftool_files/` 原样，通过 `EXIFTOOL_DIR` 注入。
-  升级 ExifTool 必须同时改 `EXIFTOOL_VERSION` 与 `EXIFTOOL_SHA256`。
+- **ExifTool**：SourceForge 已下架 13.58，CI 用 `scripts/ci/extract_exiftool.py` 从本仓库 v1.2.5 Release 的便携包中提取，
+  校验 workflow 中固定的便携包 SHA256，得到 `exiftool.exe` 与 `exiftool_files/`，通过 `EXIFTOOL_DIR` 注入。
+  v1.2.5 Release 及其便携包不能删除。升级 ExifTool 必须同时改 `EXIFTOOL_VERSION`、`EXIFTOOL_SOURCE` 与 `EXIFTOOL_SOURCE_SHA256`。
 - **自检**：`scripts/ci/verify_bundle.py` 用 PyInstaller `CArchiveReader` 读 exe 目录表，断言含
   `pillow_heif`（PYZ 模块 + `_pillow_heif*.pyd` + `libheif*.dll`）、`send2trash`、
   `exiftool.exe`、`exiftool_files/{perl.exe,exiftool.pl,lib/}`。
