@@ -101,8 +101,8 @@ The top-left menu button expands or collapses the sidebar. Every feature page al
 
 Download one of the following from [GitHub Releases](https://github.com/azurekiln2333/azurekiln-photo-tool/releases):
 
-- Installer `AzureKilnPhotoTool-<version>-<date>-windows-x64-setup.exe`: choose "current user only (no admin)" or "all users (admin)" during setup; creates a Start menu shortcut (desktop shortcut optional) and can be uninstalled from Settings → Apps.
-- Portable `AzureKilnPhotoTool-<version>-<date>-windows-x64-portable.zip` plus the matching SHA256 file. Extract and run:
+- Installer `azurekiln-photo-tool-<version>-<date>-windows-x64-setup.exe`: choose "current user only (no admin)" or "all users (admin)" during setup; creates a Start menu shortcut (desktop shortcut optional) and can be uninstalled from Settings → Apps.
+- Portable `azurekiln-photo-tool-<version>-<date>-windows-x64-portable.zip` plus the matching SHA256 file. Extract and run:
 
 ```text
 AzureKilnPhotoTool.exe
@@ -112,7 +112,7 @@ The SHA256 file records the hash of `AzureKilnPhotoTool.exe`. Checksum example:
 
 ```powershell
 Get-FileHash .\AzureKilnPhotoTool.exe -Algorithm SHA256
-Get-Content .\AzureKilnPhotoTool-1.1.0-20261108-windows-x64-portable.sha256.txt
+Get-Content .\azurekiln-photo-tool-1.2.6-20261225-windows-x64-portable.sha256.txt
 ```
 
 The binaries are not code-signed, so Windows SmartScreen may show an "unknown publisher" warning on first launch.

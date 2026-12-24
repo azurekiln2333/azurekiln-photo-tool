@@ -121,8 +121,8 @@ AzureKiln Photo Tool 是一个面向 Windows 的动态照片处理工具集。�
 
 在 [GitHub Releases](https://github.com/azurekiln2333/azurekiln-photo-tool/releases) 下载以下任一形式：
 
-- 安装包 `AzureKilnPhotoTool-<版本>-<日期>-windows-x64-setup.exe`：安装时可选「仅当前用户（免管理员）」或「所有用户（需管理员）」，生成开始菜单快捷方式（可选桌面快捷方式），可在「设置 → 应用」中卸载。
-- 便携包 `AzureKilnPhotoTool-<版本>-<日期>-windows-x64-portable.zip` 与同名 SHA256 文件，解压后运行：
+- 安装包 `azurekiln-photo-tool-<版本>-<日期>-windows-x64-setup.exe`：安装时可选「仅当前用户（免管理员）」或「所有用户（需管理员）」，生成开始菜单快捷方式（可选桌面快捷方式），可在「设置 → 应用」中卸载。
+- 便携包 `azurekiln-photo-tool-<版本>-<日期>-windows-x64-portable.zip` 与同名 SHA256 文件，解压后运行：
 
 ```text
 AzureKilnPhotoTool.exe
@@ -132,7 +132,7 @@ SHA256 文件记录的是 `AzureKilnPhotoTool.exe` 的哈希，校验示例：
 
 ```powershell
 Get-FileHash .\AzureKilnPhotoTool.exe -Algorithm SHA256
-Get-Content .\AzureKilnPhotoTool-1.1.0-20261108-windows-x64-portable.sha256.txt
+Get-Content .\azurekiln-photo-tool-1.2.6-20261225-windows-x64-portable.sha256.txt
 ```
 
 程序未做代码签名，首次运行时 Windows SmartScreen 可能提示「未知发布者」。
