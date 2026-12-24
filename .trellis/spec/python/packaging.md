@@ -96,9 +96,9 @@ CI 下（环境变量 `CI` 存在）spec 发现 `exiftool.exe` / `exiftool_files
 ## 发布产物命名规则（`release/`）
 
 ```
-AzureKilnPhotoTool-<版本>-<YYYYMMDD>-windows-x64-portable.zip
-AzureKilnPhotoTool-<版本>-<YYYYMMDD>-windows-x64-portable.sha256.txt
-AzureKilnPhotoTool-<版本>-<YYYYMMDD>-windows-x64-setup.exe
+azurekiln-photo-tool-<版本>-<YYYYMMDD>-windows-x64-portable.zip
+azurekiln-photo-tool-<版本>-<YYYYMMDD>-windows-x64-portable.sha256.txt
+azurekiln-photo-tool-<版本>-<YYYYMMDD>-windows-x64-setup.exe
 ```
 
 - zip 内含 `exe + sha256.txt`。

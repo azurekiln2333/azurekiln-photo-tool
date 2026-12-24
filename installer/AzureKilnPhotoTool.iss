@@ -2,7 +2,7 @@
 ;
 ; Build (paths relative to this script's directory unless absolute):
 ;   iscc /DAppVersion=1.1.0 /DSourceExe=..\dist\AzureKilnPhotoTool.exe ^
-;        /DOutputDir=..\release /DOutputBaseFilename=AzureKilnPhotoTool-1.1.0-20261108-windows-x64-setup ^
+;        /DOutputDir=..\release /DOutputBaseFilename=azurekiln-photo-tool-1.1.0-20261108-windows-x64-setup ^
 ;        installer\AzureKilnPhotoTool.iss
 ;
 ; The installer asks whether to install for the current user only (no admin,
@@ -18,7 +18,7 @@
   #define OutputDir "..\release"
 #endif
 #ifndef OutputBaseFilename
-  #define OutputBaseFilename "AzureKilnPhotoTool-" + AppVersion + "-windows-x64-setup"
+  #define OutputBaseFilename "azurekiln-photo-tool-" + AppVersion + "-windows-x64-setup"
 #endif
 
 #define AppName "AzureKiln Photo Tool"

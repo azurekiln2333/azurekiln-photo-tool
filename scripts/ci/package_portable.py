@@ -1,10 +1,10 @@
 """Create the portable zip + sha256 file following .trellis/spec/python/packaging.md.
 
 Output (in --output-dir, default release/):
-    AzureKilnPhotoTool-<ver>-<YYYYMMDD>-windows-x64-portable.zip
+    azurekiln-photo-tool-<ver>-<YYYYMMDD>-windows-x64-portable.zip
         AzureKilnPhotoTool.exe
-        AzureKilnPhotoTool-<ver>-<YYYYMMDD>-windows-x64-portable.sha256.txt
-    AzureKilnPhotoTool-<ver>-<YYYYMMDD>-windows-x64-portable.sha256.txt
+        azurekiln-photo-tool-<ver>-<YYYYMMDD>-windows-x64-portable.sha256.txt
+    azurekiln-photo-tool-<ver>-<YYYYMMDD>-windows-x64-portable.sha256.txt
 
 sha256 file content: "<64 hex>  AzureKilnPhotoTool.exe\\r\\n" (90 bytes, hash of the exe).
 
@@ -54,7 +54,7 @@ def main() -> int:
         print(f"error: {args.exe} not found", file=sys.stderr)
         return 1
 
-    base_name = f"AzureKilnPhotoTool-{args.version}-{date}-windows-x64-portable"
+    base_name = f"azurekiln-photo-tool-{args.version}-{date}-windows-x64-portable"
     output_dir: Path = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
 
